@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obtalay Salaya QR Ordering Prototype</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="presentation-intro">
+      <p class="eyebrow">ICMB235 Presentation Prototype</p>
+      <h1>Obtalay Salaya QR Menu and Digital Ordering</h1>
+      <p class="intro-copy">
+        A simple static concept showing how dine-in customers can scan a QR code, order for their table,
+        and send clear order details to the kitchen without handwritten notes.
+      </p>
+    </section>
+
+    <section class="phone-stage">
+      <div class="phone-frame">
+        <div class="phone-topbar">
+          <span>12:30</span>
+          <span>MUIC-WIFI</span>
+        </div>
+
+        <section class="app-screen active" data-screen="landing">
+          <div class="screen-content landing-screen">
+            <div class="landing-badge">Table QR Experience</div>
+            <div class="hero-art">
+              <div class="hero-wave"></div>
+              <div class="hero-shell">
+                <img id="brand-badge" src="obtalay_logo_same_transparent_embedded.svg" alt="Obtalay Salaya logo">
+              </div>
+            </div>
+            <p class="eyebrow red">Obtalay Salaya</p>
+            <h2>Fresh seafood, fast table ordering</h2>
+            <p class="table-pill">Table 3</p>
+            <p class="support-copy">Physical menu available upon request</p>
+            <button class="primary-btn large-btn" id="start-order-btn">Start Order</button>
+          </div>
+        </section>
+
+        <section class="app-screen" data-screen="menu">
+          <div class="screen-content has-sticky-footer">
+            <div class="screen-header">
+              <button class="back-btn" data-back="landing">Back</button>
+              <div>
+                <p class="eyebrow">Dine-in ordering</p>
+                <h2>Table 3 Menu</h2>
+              </div>
+            </div>
+
+            <div class="status-row">
+              <span class="status-chip">Scan complete</span>
+              <span class="status-chip muted">Kitchen-ready order notes</span>
+            </div>
+
+            <div class="category-tabs" id="category-tabs"></div>
+            <div class="menu-grid" id="menu-grid"></div>
+
+            <button class="cart-sticky-btn" id="cart-sticky-btn">
+              <span class="cart-sticky-label">View Cart</span>
+              <span class="cart-summary-badge">
+                <span id="cart-count-text">0 items</span>
+                <span class="cart-summary-divider"></span>
+                <span id="cart-total-text">0 THB</span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="app-screen" data-screen="detail">
+          <div class="screen-content">
+            <div class="screen-header">
+              <button class="back-btn" data-back="menu">Back</button>
+              <div>
+                <p class="eyebrow">Customize dish</p>
+                <h2>Item Details</h2>
+              </div>
+            </div>
+
+            <article class="detail-card">
+              <div class="detail-visual" id="detail-visual"></div>
+              <div class="detail-copy">
+                <div class="title-row">
+                  <h3 id="detail-name">Tom Yum Seafood</h3>
+                  <span class="price-tag" id="detail-price">180 THB</span>
+                </div>
+                <p class="detail-description">
+                  Adjust spice level and send any kitchen notes before adding this item to your cart.
+                </p>
+              </div>
+
+              <div class="detail-section" id="detail-option-section">
+                <p class="section-label" id="detail-option-label">Spice level</p>
+                <div class="option-row" id="spice-options"></div>
+              </div>
+
+              <div class="detail-section" id="detail-secondary-option-section" hidden>
+                <p class="section-label" id="detail-secondary-option-label">Sugar level</p>
+                <div class="option-row" id="secondary-options"></div>
+              </div>
+
+              <div class="detail-section allergy-box">
+                <p class="section-label">Allergy information</p>
+                <p id="allergy-info">Contains seafood</p>
+              </div>
+
+              <div class="detail-section">
+                <label class="section-label" for="special-request">Special request</label>
+                <textarea id="special-request" rows="3" placeholder="Example: less chili, no coriander"></textarea>
+              </div>
+
+              <button class="primary-btn" id="add-to-cart-btn">Add to Cart</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="app-screen" data-screen="cart">
+          <div class="screen-content">
+            <div class="screen-header">
+              <button class="back-btn" data-back="menu">Back</button>
+              <div>
+                <p class="eyebrow">Review order</p>
+                <h2>Cart for Table 3</h2>
+              </div>
+            </div>
+
+            <div class="cart-card">
+              <div class="cart-meta">
+                <span class="table-pill small">Table 3</span>
+                <span class="status-chip">Dine-in</span>
+              </div>
+              <div id="cart-items"></div>
+              <div class="cart-total-row">
+                <span>Total</span>
+                <strong id="cart-total">0 THB</strong>
+              </div>
+            </div>
+
+            <button class="primary-btn" id="send-order-btn">Send Order to Kitchen</button>
+          </div>
+        </section>
+
+        <section class="app-screen" data-screen="sent">
+          <div class="screen-content">
+            <div class="screen-header">
+              <button class="back-btn" data-back="cart">Back</button>
+              <div>
+                <p class="eyebrow">Order complete</p>
+                <h2>Kitchen notified</h2>
+              </div>
+            </div>
+
+            <div class="confirmation-card">
+              <div class="confirmation-icon">OK</div>
+              <h3>Your order has been sent to the kitchen</h3>
+              <p class="waiting-time">Estimated waiting time: 8 minutes</p>
+              <p class="loyalty-note">You earned 1 point. Collect 5 points for 10% off.</p>
+            </div>
+
+            <div class="kitchen-preview-wrap">
+              <div class="preview-header">
+                <h3>Kitchen view preview</h3>
+                <p>This shows how the dine-in order appears with clear table information.</p>
+              </div>
+              <div class="kitchen-card dine-in-card">
+                <div class="kitchen-card-top">
+                  <span class="order-number">Order #018</span>
+                  <span class="status-badge preparing">Preparing</span>
+                </div>
+                <p class="kitchen-meta"><strong>Table 3</strong> | Dine-in</p>
+                <ul class="kitchen-list" id="kitchen-dinein-list"></ul>
+              </div>
+
+              <div class="kitchen-card delivery-card">
+                <div class="kitchen-card-top">
+                  <span class="order-number">Delivery #214</span>
+                  <span class="status-badge delivery">LINE MAN</span>
+                </div>
+                <p class="kitchen-meta"><strong>Order type:</strong> Delivery</p>
+                <ul class="kitchen-list">
+                  <li>Pad Thai with Prawns x1</li>
+                  <li>Thai Milk Tea x2</li>
+                  <li>Pickup rider in 12 minutes</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="insight-panels">
+      <article class="info-card">
+        <p class="eyebrow red">Why this helps</p>
+        <ul class="benefit-list">
+          <li>Reduces waiting for staff</li>
+          <li>Reduces handwritten order mistakes</li>
+          <li>Helps kitchen see table number clearly</li>
+          <li>Helps separate dine-in and delivery orders</li>
+          <li>Supports loyalty rewards and repeat visits</li>
+        </ul>
+      </article>
+
+      <article class="info-card comparison-card">
+        <p class="eyebrow red">Before vs After</p>
+        <div class="comparison-grid">
+          <div>
+            <h3>Before (AS-IS)</h3>
+            <p>Staff take orders by hand, then pass handwritten details to the kitchen during busy periods.</p>
+          </div>
+          <div>
+            <h3>After (TO-BE)</h3>
+            <p>Customers send orders digitally with table number information, making kitchen preparation clearer and faster.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
